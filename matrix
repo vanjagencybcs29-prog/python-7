@@ -1,0 +1,54 @@
+class Matrix:
+    def __init__(self, r1, r2):
+        # Stores a simple 2x2 matrix as two separate rows
+        self.r1 = r1
+        self.r2 = r2
+
+    def __add__(self, other):
+        # Add matching positions together
+        new_r1 = [self.r1[0] + other.r1[0], self.r1[1] + other.r1[1]]
+        new_r2 = [self.r2[0] + other.r2[0], self.r2[1] + other.r2[1]]
+        return Matrix(new_r1, new_r2)
+
+    def __sub__(self, other):
+        # Subtract matching positions
+        new_r1 = [self.r1[0] - other.r1[0], self.r1[1] - other.r1[1]]
+        new_r2 = [self.r2[0] - other.r2[0], self.r2[1] - other.r2[1]]
+        return Matrix(new_r1, new_r2)
+
+    def __mul__(self, other):
+        # Row x Column multiplication formula for 2x2 matrices
+        top_left = (self.r1[0] * other.r1[0]) + (self.r1[1] * other.r2[0])
+        top_right = (self.r1[0] * other.r1[1]) + (self.r1[1] * other.r2[1])
+        bot_left = (self.r2[0] * other.r1[0]) + (self.r2[1] * other.r2[0])
+        bot_right = (self.r2[0] * other.r1[1]) + (self.r2[1] * other.r2[1])
+
+        return Matrix([top_left, top_right], [bot_left, bot_right])
+
+    def display(self):
+        print(self.r1)
+        print(self.r2)
+
+
+# --- Simple User Input for 2x2 Matrices ---
+print("Enter numbers separated by spaces (e.g., '1 2')")
+
+print("\n--- Matrix A ---")
+row1_A = [int(x) for x in input("Row 1: ").split()]
+row2_A = [int(x) for x in input("Row 2: ").split()]
+A = Matrix(row1_A, row2_A)
+
+print("\n--- Matrix B ---")
+row1_B = [int(x) for x in input("Row 1: ").split()]
+row2_B = [int(x) for x in input("Row 2: ").split()]
+B = Matrix(row1_B, row2_B)
+
+# --- Math Operations ---
+print("\n=== Addition (A + B) ===")
+(A + B).display()
+
+print("\n=== Subtraction (A - B) ===")
+(A - B).display()
+
+print("\n=== Multiplication (A * B) ===")
+(A * B).display()
